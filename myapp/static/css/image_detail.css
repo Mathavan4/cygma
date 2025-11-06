@@ -1,0 +1,140 @@
+/* Whole section container */
+.section2 {
+  margin: 40px; /* uniform spacing around everything */
+  padding: 20px; /* optional inner spacing */
+  box-sizing: border-box;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 25px;
+  font-weight: bolder;
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: #1E90FF; /* light blue links */
+  text-decoration: underline;
+  margin-right: 5px;
+}
+
+.breadcrumb span {
+  color: #000; /* black text for current page */
+}
+
+/* Main section: image left, text right */
+.imageleft {
+  display: flex;
+  align-items: flex-start;
+  gap: 200px; /* space between image and text */
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+}
+
+/* Image */
+.imageleft img {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* Right side text */
+.image-text {
+  display: flex;
+  flex-direction: column; /* step by step vertical */
+  gap: 10px; /* equal spacing between elements */
+  flex: 1; /* take remaining space */
+  margin-top: 50px;
+  font-weight: 700;
+}
+
+.image-text h2,
+.image-text p,
+.image-text ul,
+.image-text li {
+  margin: 0; /* remove default margins */
+  padding: 0; /* remove default padding */
+}
+
+.image-text h2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.image-text p {
+  font-size: 16px;
+}
+
+.image-text ul {
+  list-style-type: disc;
+  padding-left: 20px; /* indent bullets */
+}
+
+.image-text li {
+  margin-bottom: 5px; /* spacing between bullet points */
+}
+
+/* Row sections under first row (list div) */
+.list {
+  margin-top: 30px; /* consistent spacing from first row */
+}
+
+.list h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.list p,
+.list ul,
+.list li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* 📱 Fix spacing between image and text (mobile + tablet) */
+@media (max-width: 992px) {
+
+  /* Make sure the image and text sit close */
+  .imageleft {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .imageleft img {
+    width: 92%;
+    height: auto;
+    display: block;
+    margin: 0; /* remove default bottom gap */
+    padding: 0;
+  }
+
+  /* Reduce space above the text */
+  .image-text {
+    margin-top: 0 !important;
+    padding-top: 5px !important;
+    text-align: center;
+  }
+
+  /* Optional: tighten spacing inside the text */
+  .image-text h2 {
+    margin: 4px 0 2px 0 !important;
+    font-size: 20px;
+  }
+
+  .image-text p {
+    margin: 2px 0 !important;
+    font-size: 15px;
+  }
+
+  .image-text ul {
+    margin-top: 4px !important;
+    padding-left: 18px;
+  }
+}
+

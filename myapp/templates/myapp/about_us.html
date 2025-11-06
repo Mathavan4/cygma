@@ -1,0 +1,101 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about_us.css' %}">
+{% endblock %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}about us{% endblock %}</title>
+
+    <!-- ✅ Add this line once -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+</head>
+<section class="about-us-section">
+    {% if about %}
+    <div class="about-us-container">
+        <h2 class="about-heading1">{{ about.heading }}</h2>
+        <p class="about-description">{{ about.description }}</p>
+    </div>
+    {% else %}
+    <p>No About Us content available.</p>
+    {% endif %}
+</section>
+
+<!-- image section -->
+
+<section class="about-images-section">
+    <div class="container">
+        <!-- <h2>Our Team / About Images</h2> -->
+        <div class="about-images-grid">
+            {% for img in images %}
+            <div class="image-card">
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text }}">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- text section -->
+<section class="our-beginnings">
+    {% if section %}
+    <h2 class="beginnings-heading">{{ section.heading }}</h2>
+    <div class="beginnings-container">
+        <p class="beginnings-description">{{ section.description }}</p>
+    </div>
+    {% else %}
+    <p>No section data found.</p>
+    {% endif %}
+</section>
+
+<!-- second text part -->
+<section class="about-us">
+    {% if about_us1 %}
+        <div class="about-heading">{{ about_us1.heading }}</div>
+        <div class="about-descriptions">
+            {% for desc in about_us1.descriptions.all %}
+                <div class="desc-box">
+                    {% if desc.title %}
+                        <h3 class="desc-title">{{ desc.title }}</h3>
+                    {% endif %}
+                    <p>{{ desc.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+
+<script src="{% static 'js/about.js' %}"></script>
+
+<!-- FINAL PART SECTION -->
+<section class="feature-section">
+    {% if feature_section %}
+        <div class="feature-container">
+            <!-- LEFT SIDE: Heading + Points -->
+            <div class="feature-text">
+                <h2 class="feature-heading">{{ feature_section.heading }}</h2>
+                <ul class="feature-points">
+                    {% for point in feature_section.points.all %}
+                        <li>
+                            <i class="fa-solid fa-stethoscope"></i>
+                            {{ point.text }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- RIGHT SIDE: Image -->
+            <div class="feature-image">
+                <img src="{{ feature_section.image.url }}" alt="About Us feature image">
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

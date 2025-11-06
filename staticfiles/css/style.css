@@ -1,0 +1,150 @@
+/* =========================
+   NAVBAR STYLE (CGM DESIGN)
+   ========================= */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #fff;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  width: 100%;
+  background-color: #d62849; /* red background */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 50px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ---------- LEFT SECTION ---------- */
+.nav-left .logo-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.2s ease-in-out;
+}
+
+.nav-left .logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- CENTER SECTION ---------- */
+.nav-center {
+  text-align: center;
+  flex: 1;
+}
+
+.brand-large {
+  font-size: 60px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.brand-title::after {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 2px;
+  background-color: #fff;
+  margin: 6px auto 0 auto;
+}
+
+.brand-tagline {
+  font-size: 16px;
+  color: #fff;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ---------- RIGHT SECTION ---------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  transition: opacity 0.2s;
+}
+
+.nav-item a:hover {
+  opacity: 2;
+  text-decoration: underline;
+
+}
+
+/* ---------- ENQUIRY BUTTON ---------- */
+.enquiry-btn {
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.enquiry-btn:hover {
+  background-color: #005fcc;
+  transform: translateY(-2px);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .brand-large {
+    font-size: 45px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+  }
+}

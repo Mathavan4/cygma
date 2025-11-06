@@ -1,0 +1,28 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_categories.css' %}">
+{% endblock %}
+<head>
+  <title>{% block title %}Product Categories{% endblock %}</title>
+</head>
+
+<section class="section2">
+  <h2 class="section-heading">{{ section.heading }}</h2>
+
+  <div class="images-wrapper">
+    {% for img in main_images %}
+      <div class="image-card">
+        <a href="{% url 'filter_page' %}">
+          <img src="{{ img.image.url }}" alt="{{ img.title }}">
+        </a>
+        <div class="image-text">{{ img.title }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+{% endblock %}

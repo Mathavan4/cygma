@@ -1,0 +1,62 @@
+{% extends "myapp/layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/image_detail.css' %}">
+{% endblock %}
+<head>
+  <title>{% block title %}Product Categories{% endblock %}</title>
+</head>
+<section class="section2">
+
+  <div class="breadcrumb">
+  <a href="{% url 'product_categories' %}">CATEGORIES /</a> &raquo; 
+  <a href="{% url 'filter_page' %}">All Products /</a> &raquo; 
+  <span>{{ product.name }}</span>
+</div>
+<div class="imageleft">
+  <img src="{{ product.image.url }}" alt="{{ product.name }}">
+  
+  <div class="image-text">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.price }}</p>
+    <p>{{ product.reference_id }}</p>
+
+    {% if product.description %}
+    <ul>
+      {% for point in product.description.splitlines %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>
+
+<div class="list">
+  {% if product.row1_heading %}
+  <h3>{{ product.row1_heading }}</h3>
+  <p>{{ product.row1_description }}</p>
+  {% endif %}
+
+  {% if product.row2_heading %}
+  <h3>{{ product.row2_heading }}</h3>
+  <ul>
+    {% for point in product.row2_list.splitlines %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if product.row3_heading %}
+  <h3>{{ product.row3_heading }}</h3>
+  <ul>
+    {% for point in product.row3_list.splitlines %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+</section>
+
+{% endblock %}

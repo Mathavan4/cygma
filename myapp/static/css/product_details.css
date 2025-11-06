@@ -1,0 +1,173 @@
+/* ===== Product Details Page ===== */
+
+.section2 {
+  padding: 60px 40px;
+  background-color: #f9f9f9;
+}
+
+/* Section Heading */
+.section2 .section-heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000; /* black heading */
+  margin-bottom: 50px;
+  text-transform: uppercase;
+}
+
+/* ===== Filter Section ===== */
+.filter-section {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* ===== Left Side (Categories) ===== */
+.filter-left {
+  flex: 0 0 260px; /* increased width */
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}
+
+.filter-left ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-left li {
+  margin-bottom: 15px;
+}
+
+.filter-left a {
+  display: block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 0.95rem; /* slightly larger font */
+  white-space: nowrap; /* prevent text from wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis; /* if very long text, add "..." */
+  transition: all 0.3s ease;
+}
+
+.filter-left a:hover {
+  background-color: #f2f2f2;
+  color: #ff6666; /* light red */
+}
+
+/* Active (selected category) */
+.filter-left li.active a {
+  background-color: #f2f2f2;
+  color: #ff6666;
+  border-color: #ddd;
+}
+
+/* ===== Right Side (Images Grid) ===== */
+.filter-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+/* Each image card */
+.filter-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+/* Image */
+.filter-card img {
+  width: 100%;
+  max-width: 200px; /* smaller medium size */
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+  box-shadow:
+    0 3px 8px rgba(102, 179, 255, 0.4),
+    0 6px 15px rgba(102, 179, 255, 0.25),
+    0 10px 25px rgba(102, 179, 255, 0.15); /* blue 3-layer shadow */
+}
+
+/* Hover: shake left-right */
+.filter-card:hover img {
+  animation: shakeLR 0.6s ease-in-out;
+}
+
+/* Image Text */
+.filter-card div {
+  margin-top: 10px;
+  font-weight: 700;
+  color: #000; /* plain black text */
+}
+
+/* Keyframes for left-to-right shake */
+@keyframes shakeLR {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+
+/* Hide toggle and close button by default */
+/* Step 1: Base style — hide filter button on large screen */
+.filter-toggle {
+  display: none;
+}
+
+/* Step 2: Mobile and tablet view */
+@media (max-width: 992px) {
+  .filter-toggle {
+    display: block;
+    background: #2b7cd6;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 992px) {
+  .filter-left {
+    display: none;
+    background: white;
+    padding: 10px;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: absolute;
+    z-index: 1000;
+  }
+
+  .filter-left.show {
+    display: block;
+  }
+}
+
+  .filter-left ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .filter-left ul li {
+    margin: 10px 0;
+  }
+
+  .filter-right {
+    margin-top: 10px;
+  }
+}

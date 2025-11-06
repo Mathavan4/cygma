@@ -1,0 +1,55 @@
+{% extends "myapp/layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_details.css' %}">
+{% endblock %}
+<head>
+  <title>{% block title %}Product Categories{% endblock %}</title>
+</head>
+<section class="section2">
+  <h2 class="section-heading">
+    {% if main_image %}{{ main_image.title }}{% else %}Product Categories{% endif %}
+  </h2>
+
+  <div class="filter-section">
+    <!-- Filter toggle only visible on mobile/tablet -->
+    <button class="filter-toggle" id="filterToggle">☰ Filter</button>
+
+    <!-- Sidebar -->
+    <div class="filter-left">
+      <ul>
+        {% for img in main_images %}
+        <li class="{% if main_image and img.id == main_image.id %}active{% endif %}">
+          <a href="{% url 'filter_selected' img.id %}">{{ img.title }}</a>
+        </li>
+        {% endfor %}
+        <li class="{% if not main_image %}active{% endif %}">
+          <a href="{% url 'filter_page' %}">All Products</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: images -->
+    <div class="filter-right">
+      <div class="filter-grid">
+        {% for f in filtered_images %}
+        <div class="filter-card">
+          <a href="{% url 'product_detail' f.id %}">
+            <img src="{{ f.image.url }}" alt="{{ f.name }}">
+          </a>
+          <div>{{ f.name }}</div>
+        </div>
+        {% endfor %}
+        {% if not filtered_images %}
+        <p>No images uploaded for this category.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'js/filter.js' %}"></script>
+{% endblock %}
+

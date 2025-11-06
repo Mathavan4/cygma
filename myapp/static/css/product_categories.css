@@ -1,0 +1,119 @@
+/* ===== Product Categories Section ===== */
+
+.section2 {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+/* Section Heading */
+.section2 .section-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #66b3ff; /* light sky blue */
+  margin-bottom: 50px;
+  text-transform: uppercase;
+}
+
+/* Images Grid */
+.images-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* start from left */
+  gap: 70px; /* increased space between images */
+}
+
+/* Image Card */
+.image-card {
+  margin-left: 70px;
+  text-align: center;
+  perspective: 1000px; /* needed for 3D rotation */
+}
+
+/* Image Itself */
+.image-card img {
+  width: 300px;
+  height: 220px;
+  margin: 20px;
+  object-fit: cover;
+  opacity: 0.9;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* shadow only on image */
+  transition: transform 0.6s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+/* Hover Effect with 3D Rotation */
+.image-card img:hover {
+  opacity: 1;
+  transform: rotateY(180deg); /* half flip (mirror-like) */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Image Title */
+.image-text {
+  margin-top: 12px;
+  font-weight: 700;
+  color: #333;
+  text-transform: capitalize;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+  .image-card img {
+    width: 260px;
+    height: 190px;
+  }
+
+  .images-wrapper {
+    gap: 50px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .section2 .section-heading {
+    font-size: 1.8rem;
+  }
+
+  .image-card img {
+    width: 220px;
+    height: 160px;
+  }
+
+  .images-wrapper {
+    gap: 40px;
+    justify-content: center; /* ✅ center images on tablets */
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  .section2 {
+    padding: 40px 10px;
+  }
+
+  .section2 .section-heading {
+    font-size: 1.5rem;
+  }
+
+  .images-wrapper {
+    gap: 30px;
+    justify-content: center; /* ✅ center images on mobile */
+  }
+
+  .image-card {
+    width: 100%;
+  }
+
+  .image-card img {
+    width: 90%; /* image fits well within mobile screen */
+    height: auto;
+    margin: 0 auto; /* ✅ centers image horizontally */
+    display: block;
+  }
+
+  .image-text {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,60 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Left: Logo & Website/Email -->
+    <div class="footer-left">
+      {% if site_settings and site_settings.logo %}
+        <img src="{{ site_settings.logo.url }}" alt="Site Logo" class="footer-logo">
+      {% else %}
+        <img src="{% static 'images/default-logo.png' %}" alt="Default Logo" class="footer-logo">
+      {% endif %}
+
+      <p><i class="fas fa-globe"></i>
+        <a href="{{ site_settings.website_url|default:'#' }}" target="_blank">
+          {{ site_settings.website_url|default:'www.example.com' }}
+        </a>
+      </p>
+      <p><i class="fas fa-envelope"></i>
+        <a href="mailto:{{ site_settings.email|default:'info@example.com' }}">
+          {{ site_settings.email|default:'info@example.com' }}
+        </a>
+      </p>
+    </div>
+
+    <!-- Center: Contact -->
+    <div class="footer-center">
+      <h3>Contact Us</h3>
+      {% if site_settings %}
+        {% if site_settings.phone1 %}<p>📞 {{ site_settings.phone1 }}</p>{% endif %}
+        {% if site_settings.phone2 %}<p>📞 {{ site_settings.phone2 }}</p>{% endif %}
+        {% if site_settings.address %}<p>📍 {{ site_settings.address }}</p>{% endif %}
+      {% else %}
+        <p>📞 000-000-0000</p>
+        <p>📍 Address not available</p>
+      {% endif %}
+    </div>
+
+    <!-- Right: Quick Links -->
+    <div class="footer-right">
+      <h3>Quick Links</h3>
+      <ul>
+        {% if site_settings %}
+          <li><a href="{{ site_settings.quick_link1_url|default:'#' }}">{{ site_settings.quick_link1|default:'Link 1' }}</a></li>
+          <li><a href="{{ site_settings.quick_link2_url|default:'#' }}">{{ site_settings.quick_link2|default:'Link 2' }}</a></li>
+          <li><a href="{{ site_settings.quick_link3_url|default:'#' }}">{{ site_settings.quick_link3|default:'Link 3' }}</a></li>
+        {% else %}
+          <li><a href="{% url 'product_categories' %}">Link 1</a></li>
+          <li><a href="{% url 'about_us' %}">Link 2</a></li>
+          <li><a href="{% url 'enquiry' %}">Link 3</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-bottom">
+    <p>© 2025 Cygma General Marketing - All rights reserved</p>
+    <p>Developed & Maintained by <strong>Vetri IT Systems Private Limited</strong></p>
+  </div>
+</footer>

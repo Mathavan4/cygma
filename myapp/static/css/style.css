@@ -1,0 +1,369 @@
+/* =========================
+   NAVBAR STYLE (CGM DESIGN)
+   ========================= */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #fff;
+}
+/* ---------- HEADER ---------- */
+.site-header {
+  width: 100%;
+  background-color: #d62849;
+  /* red background */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 50px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ---------- LEFT SECTION ---------- */
+.nav-left .logo-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.2s ease-in-out;
+  background-color: #fff;
+}
+
+.logo-alt-text {
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+
+/* ---------- CENTER SECTION ---------- */
+.nav-center {
+  text-align: center;
+  flex: 1;
+}
+
+.brand-large {
+  font-size: 60px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.brand-title::after {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 2px;
+  background-color: #fff;
+  margin: 6px auto 0 auto;
+}
+
+.brand-tagline {
+  font-size: 16px;
+  color: #fff;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ---------- RIGHT SECTION ---------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* underline animation */
+.nav-item a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #fff;
+  transition: width 0.3s ease-in-out;
+}
+
+/* hover effect */
+.nav-item a:hover::after {
+  width: 100%;
+}
+
+.nav-item a:hover {
+  color: #ffffff;
+  /* light yellowish hover color */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  /* glowing shadow */
+}
+
+
+
+/* ---------- ENQUIRY BUTTON ---------- */
+.enquiry-btn {
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.enquiry-btn:hover {
+  background-color: #005fcc;
+  transform: translateY(-2px);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .brand-large {
+    font-size: 45px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+  }
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  /* --- HEADER LAYOUT --- */
+  .site-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* logo | brand | toggle */
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 14px;
+    background-color: #d62849;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  body {
+    padding-top: 90px; /* prevent overlap under fixed navbar */
+  }
+
+  /* --- LOGO --- */
+  .nav-left .logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* --- BRAND --- */
+  .nav-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .brand-large {
+    font-size: 22px;
+    color: #fff;
+    margin: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    color: #fff;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+    color: #fff;
+    opacity: 0.9;
+  }
+
+  /* --- HAMBURGER --- */
+  .nav-toggle {
+    display: block;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* --- DROPDOWN MENU --- */
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: #d62849;
+    text-align: center;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 999;
+    padding: 15px 0;
+    animation: slideDown 0.25s ease;
+  }
+
+  .nav-list.active {
+    display: flex;
+  }
+
+  .nav-list li {
+    list-style: none;
+    margin: 10px 0;
+  }
+
+  .nav-list a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  /* --- ENQUIRY BUTTON --- */
+  .nav-list .enquiry-btn {
+    background-color: #fff;
+    color: #d62849;
+    padding: 10px 20px;
+    border-radius: 25px;
+    margin-top: 12px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* --- ANIMATION --- */
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+
+
+
+
+/* footer css */
+.site-footer {
+  background-color: #2b7cd6;
+  color: white;
+  padding: 40px 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.footer-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.footer-container h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-container p, 
+.footer-container a {
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.footer-container a:hover {
+  text-decoration: underline;
+}
+
+.footer-right ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-right li {
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  border-top: 1px solid #fff3;
+  padding-top: 15px;
+  font-size: 14px;
+}

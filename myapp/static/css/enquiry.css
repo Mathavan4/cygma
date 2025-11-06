@@ -1,0 +1,70 @@
+
+/* Center the form and limit width */
+form {
+    width: 65%;
+    margin: 50px auto;  /* center horizontally with top margin */
+    padding: 20px;
+    border: 1px solid #ddd; /* optional border */
+    border-radius: 10px;
+    background-color: #f9f9f9; /* optional light background */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Form groups spacing */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Input and textarea styling */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Checkbox section */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-item {
+    width: calc(33.33% - 10px); /* 3 items per row with gap */
+}
+
+/* Submit button styling */
+button[type="submit"] {
+    background-color: #ff6666; /* light red */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #e05555; /* darker red on hover */
+}
+
+/* Labels bold */
+label {
+    font-weight: bold;
+}
+
+/* Optional heading styling */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: Arial, sans-serif;
+}
+

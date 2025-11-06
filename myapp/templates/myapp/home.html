@@ -1,0 +1,156 @@
+{% extends "myapp/layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+<section class="site-banner" aria-label="Main banner">
+  <div class="banner-slider" id="banner-slider">
+    {% for slide in banners %}
+    <div class="banner-slide{% if forloop.first %} active{% endif %}" data-index="{{ forloop.counter0 }}">
+      <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'Banner image' }}">
+      <div class="banner-overlay">
+        <div class="banner-content container">
+          {% if slide.title %}
+          <h1 class="banner-title">{{ slide.title }}</h1>
+          {% endif %}
+          {% if slide.subtitle %}
+          <p class="banner-subtitle">{{ slide.subtitle }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- arrows -->
+  <button class="banner-nav prev" id="banner-prev" aria-label="Previous slide">&lt;</button>
+  <button class="banner-nav next" id="banner-next" aria-label="Next slide">&gt;</button>
+
+  <!-- indicators (dots) -->
+  <div class="banner-indicators" id="banner-indicators">
+    {% for slide in banners %}
+    <button class="indicator{% if forloop.first %} active{% endif %}" data-index="{{ forloop.counter0 }}"
+      aria-label="Go to slide {{ forloop.counter }}"></button>
+    {% endfor %}
+  </div>
+</section>
+
+<script src="{% static 'js/banner.js' %}"></script>
+
+
+
+<section class="section1">
+  {% if section_image %}
+  <img src="{{ section_image.image.url }}" alt="Section image" class="section1-img">
+  {% else %}
+  <p>No image available</p>
+  {% endif %}
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="section2">
+  {% if section2 %}
+  <div class="container">
+    <!-- Section Heading -->
+    <h2 class="section-heading">{{ section2.heading }}</h2>
+
+    <!-- Images Wrapper -->
+    <div class="images-wrapper">
+      {% for img in section2.images.all %}
+      <div class="image-card {% if forloop.counter == 2 %}tall{% endif %}">
+        <img src="{{ img.image.url }}" alt="Section2 Image">
+        <p class="image-text">{{ img.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+<script src="{% static 'js/section2.js' %}"></script>
+
+
+<!-- SECTION IMAGES -->
+
+{% for section in sections %}
+<section class="image-section">
+  <div class="container">
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.description }}</p>
+
+    <div class="image-grid">
+      {% for img in section.images.all|slice:":4" %}
+      <div class="image-card">
+        <img src="{{ img.image.url }}" alt="{{ img.image_text }}">
+        {% if img.image_text %}
+        <p>{{ img.image_text }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <a href="{% url 'product_categories' %}" class="view-button">{{ section.button_text }}</a>
+  </div>
+</section>
+
+<script src="{% static 'js/section.js' %}"></script>
+{% endfor %}
+
+<!-- center section -->
+{% if center_section %}
+<section class="center-image-section">
+  <div class="image-container">
+    <img src="{{ center_section.image.url }}" alt="{{ center_section.heading }}">
+    <div class="overlay-text">
+      <h2>{{ center_section.heading }}</h2>
+      <p>{{ center_section.description }}</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- FAQ Section -->
+{% if faq_section %}
+<section class="faq-section">
+    <div class="container">
+        <!-- Section Heading -->
+        {% if faq_section.heading %}
+            <h2 class="faq-heading">{{ faq_section.heading }}</h2>
+        {% endif %}
+
+        <!-- Section Description -->
+        {% if faq_section.description %}
+            <p class="faq-description">{{ faq_section.description }}</p>
+        {% endif %}
+
+        <!-- FAQ Items -->
+        <div class="faq-items">
+            {% for item in faq_items %}
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="symbol">+</span> {{ item.question }}
+                </button>
+                <div class="faq-answer">
+                    <p>{{ item.answer }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Include JS -->
+<script src="{% static 'js/faq.js' %}"></script>
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% load static %}
+
+<header class="site-header">
+  <div class="nav-left">
+    <a href="/" class="logo-link" title="{{ BRAND.title }}">
+      {% if site_settings.logo %}
+      <img src="{{ site_settings.logo.url }}" alt="Website Logo" class="logo-img">
+      {% endif %}
+
+
+    </a>
+
+  </div>
+
+  <div class="nav-center">
+    <div class="brand-large">{{ BRAND.large }}</div>
+    <div class="brand-title">{{ BRAND.title }}</div>
+    <div class="brand-tagline">{{ BRAND.tagline }}</div>
+  </div>
+
+  <nav class="nav-right">
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <ul class="nav-list">
+      {% for item in NAV_MENU %}
+      <li class="nav-item"><a href="{{ item.url }}">{{ item.title }}</a></li>
+      {% endfor %}
+       <a class="enquiry-btn" href="{{ ENQUIRY_URL }}">Enquiry</a>
+    </ul>
+   
+  </nav>
+
+</header>
+<script src="{% static 'js/navbar.js' %}"></script>
